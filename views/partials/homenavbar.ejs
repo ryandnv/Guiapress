@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand navbar-dark bg-primary">
+    <a class="navbar-brand" href="/">
+        Guiapress
+    </a>
+    
+ <ul class="navbar-nav mr-auto"> 
+        <li class=" nav-item">
+            <a class="nav-link" href="/">Home </a>
+        </li>
+
+    <ul class="navbar-nav mr-auto"> 
+        <li class=" nav-item">
+            <a class="nav-link" href="/admin/users/create">Criar Usuario </a>
+        </li>
+         
+
+        
+    <ul class="navbar-nav mr-auto"> 
+        <li class=" nav-item">
+            <a class="nav-link" href="/login">Login</a>
+        </li>
+
+    
+    <ul class="navbar-nav ml-auto"> 
+        <li class=" nav-item">
+            <a class="nav-link" href="/logout">Logout</a>
+        </li>
+    </ul>
+    <% categories.forEach(category => { %>
+        <li hidden class="nav-item">
+            <a class="nav-link" href="/category/<%-category.slug %>"><%=category.title %></a>
+        </li>
+    <% }) %>
+    </ul>
+
+</nav>

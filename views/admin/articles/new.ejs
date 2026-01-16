@@ -1,0 +1,56 @@
+<%- include ('../../partials/header.ejs')  %>
+<%- include ('../../partials/navbar.ejs')  %>
+
+<div class="container my-5">
+  <div class="card shadow-sm border-0 rounded-3" data-aos="fade-down">
+    <div class="card-header bg-primary text-white">
+      <h2 class="fw-bold mb-0"><i class="bi bi-journal-plus me-2"></i>Novo Artigo</h2>
+    </div>
+
+    <div class="card-body" data-aos="fade-up" data-aos-delay="200">
+      <form method="POST" action="/articles/save">
+        <div class="mb-3">
+          <input class="form-control form-control-lg shadow-sm" type="text" name="title" placeholder="Defina o título do artigo" required>
+        </div>
+        <div class="mb-3">
+          <textarea class="form-control shadow-sm" placeholder="Escreva o artigo aqui" name="body" id="article"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="fw-semibold">Categorias</label>
+          <select name="category" class="form-control shadow-sm">
+            <% categories.forEach((category) => { %>
+              <option value="<%= category.id %>"><%= category.title %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-lg btn-hover shadow-sm">
+          <i class="bi bi-check-circle me-1"></i>Cadastrar
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .btn-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  input.form-control:focus, textarea.form-control:focus, select.form-control:focus {
+    box-shadow: 0 0 10px rgba(0,123,255,0.3);
+    border-color: #0d6efd;
+  }
+</style>
+
+<script src="https://cdn.tiny.cloud/1/3xh171souo9sano972z5d44u6kv5q5yhvl0mhrng10xnnnje/tinymce/7/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+  tinymce.init({
+    language:"pt_BR",
+    selector: '#article',
+    plugins: 'lists link image table code'
+  });
+  AOS.init({ duration: 800, once: true });
+</script>

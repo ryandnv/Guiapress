@@ -1,0 +1,49 @@
+<%- include ('../../partials/header.ejs')  %>
+<%- include ('../../partials/navbar.ejs')  %>
+
+<div class="container my-5" style="max-width: 500px;">
+    <div class="card shadow-sm border-0 rounded-3" data-aos="fade-down">
+        <div class="card-header bg-primary text-white py-2">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-person-plus me-2"></i>Realizar login
+            </h5>
+        </div>
+        <div class="card-body py-3" data-aos="fade-up" data-aos-delay="200">
+            <form action="/authenticate" method="POST">
+                <div class="mb-2">
+                    <label for="email" class="form-label fw-semibold small">E-mail</label>
+                    <input type="email" class="form-control form-control-sm shadow-sm" id="email" name="email" placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold small">Senha</label>
+                    <input type="password" class="form-control form-control-sm shadow-sm" id="password" name="password" placeholder="Digite sua senha" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-sm btn-hover shadow-sm">
+                    <i class="bi bi-check-circle me-1"></i>Logar
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-hover {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    input.form-control:focus {
+        box-shadow: 0 0 6px rgba(0,123,255,0.25);
+        border-color: #0d6efd;
+    }
+</style>
+
+<%- include ('../../partials/footer.ejs')  %>
+
+<script>
+    AOS.init({ duration: 800, once: true });
+</script>

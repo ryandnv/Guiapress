@@ -1,0 +1,22 @@
+<%- include ('partials/header.ejs') %>
+<%- include ('partials/homenavbar.ejs') %>
+<body>
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><%= article.title %></h2>
+                </div>
+                <div class="card-body fs-5">
+                    <%- article.body %>
+                </div>
+                <div class="card-footer text-end">
+                    <a href="/" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left"></i> Voltar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+<%- include ('partials/footer.ejs') %>

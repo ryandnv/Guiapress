@@ -1,0 +1,40 @@
+<%- include ('../../partials/header.ejs')  %>
+<%- include ('../../partials/navbar.ejs')  %>
+
+<div class="container my-5">
+    <div class="card shadow-sm border-0 rounded-3" data-aos="fade-down">
+        <div class="card-header bg-primary text-white">
+            <h2 class="fw-bold mb-0"><i class="bi bi-folder-plus me-2"></i>Cadastro de Categoria</h2>
+        </div>
+        <div class="card-body" data-aos="fade-up" data-aos-delay="200">
+            <form method="post" action="/categories/save">
+                <div class="mb-3">
+                    <input class="form-control form-control-lg shadow-sm" type="text" name="title" placeholder="Defina o título da categoria" required>
+                </div>
+                <button class="btn btn-primary btn-lg btn-hover shadow-sm">
+                    <i class="bi bi-check-circle me-1"></i>Cadastrar
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-hover {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    input.form-control:focus {
+        box-shadow: 0 0 10px rgba(0,123,255,0.3);
+        border-color: #0d6efd;
+    }
+</style>
+
+<%- include ('../../partials/footer.ejs')  %>
+
+<script>
+    AOS.init({ duration: 800, once: true });
+</script>
